@@ -2,7 +2,7 @@
 
 Test gear: FTdx10 as frequency reference, tinySA + step attenuator as signal source.
 
-## Current state (2026-10-29)
+## Current state (2026-12-07)
 The sections below this one are the earlier summaries, kept as written; the dated log further down
 is the detailed history.
 
@@ -11,23 +11,27 @@ Done and tested:
   CAT (TS-480 subset, 19200 baud with MSHV), CLK2 marker (fixed points, MENU shortcut in CAL).
 - VariBeam Nano: SSD1306 OLED, presets SSB / NARROW / CW, CAT PTT (300 ms filter, 3 min timeout).
 - J4 data interface: TTL serial, audio transformers, PTT relay (no PTT switch fitted).
+- PTT / data audio board (`docs/ptt_board`, at the old PC-600 position, replaces the failed relay): Finder relay,
+  CAT PTT keys and releases, mic SSB OK. BC547 sits on the track side (first fitted back to front, which kept
+  the relay pulled in).
 - ATT / PRE board: ATT -17.5 dB, PRE +7.5 dB (78L08 + BD140, powered only in PRE).
 - CAL attenuator box at the ATT / PRE input (leak ~S9, marker -43 dBm at the peak on 20 m).
-- AGC fast / slow (BC547 switches C311 on PC-300D).
+- AGC fast / slow (BC547 switches C311 on PC-300D), AGC FAST tested on air.
+- Mic gain: fine on air, no preamp needed.
+- CW works (carrier offset not measured off-air; not needed for now).
 - PA maintenance and bias (idle ~1.09 A on TX).
+- 10 m output (~40 W) is low, but this is how the radio left the factory; accepted, no fix planned.
+- The intermittent RX "wind" noise and the VariBeam getting out of step have not come back; no longer watched.
 
 Open:
-- PTT / data audio board (`docs/ptt_board`, replaces the failed relay, fitted at the old PC-600 position): done.
-  Finder relay fitted; CAT PTT keys and releases, mic SSB OK. BC547 sits on the track side (first fitted back to front,
-  which kept the relay pulled in). Still to do: taller stand-offs so the J4-side wires clear the speaker.
-- Watch: intermittent "wind" noise on RX, inside the radio (antenna off, RF gain down, went away by itself).
-- Watch: VariBeam out of step with its OLED value after BW changes; hold 2 s to resync fixes it.
+- Semi-break-in CW - on hold. Own idea: VariBeam Nano reads the key, keys TX + switches +CW, hang time,
+  optional sidetone. Atlas's own solution was the VX-5 / VX-5M add-on via the AUX socket (manual 2-21).
+- ATU-100 - when bought (its SWR / power display probably replaces a separate SWR display).
+
+Later, no date:
 - AUTO CAL test (D5 plain wire from the CAL box header, D6 1PPS cable with 1 k, GPSDO).
-- AGC FAST on air (pumping? slower tail near idle).
-- Mic gain (more gain / compressor) - only if needed.
-- CW: check the carrier = dial ± 800 Hz off-air; semi-break-in (idea, VariBeam Nano).
-- 10 m low power (LO level check) - at the very end.
-- Diagrams to bring up to date: system wiring, controls wiring, preamp schematic.
+- Diagrams to bring up to date once everything is done: system wiring, controls wiring,
+  ATT/PRE preamp schematic, assembly and PCB (78L08, BD140, R6 = 2 x 100 ohm, input diodes).
 
 ## VFO Nano (Si5351)
 - Sketch `firmware/atlas_vfo_fixed`, board "ATmega328P (Old Bootloader)".
