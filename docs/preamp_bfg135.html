@@ -80,7 +80,7 @@
       <h2>Layout</h2>
       <ul>
         <li>Double-sided, bottom = solid ground plane with many vias. RF tracks short and wide.</li>
-        <li>Signal flow in a line: J1 &rarr; K1 &rarr; K2 &rarr; J2; pad between the K1 poles, preamp between the K2 poles.</li>
+        <li>Signal flow in a line, pad between the K1 poles, preamp between the K2 poles. This proposal drew J1 &rarr; K1 ATT &rarr; K2 PRE &rarr; J2; the board as built runs <b>J1 &rarr; K2 PRE &rarr; K1 ATT &rarr; J2</b> (preamp first, see attpre_pcb).</li>
         <li>Preamp input and output apart (no loop); BFG135 tab on a copper area; ferrite bead right at the collector.</li>
         <li>Coils, sense diodes and supply in a corner near J3, away from the RF path.</li>
         <li>Coax shields to the ground plane right at J1 / J2.</li>
